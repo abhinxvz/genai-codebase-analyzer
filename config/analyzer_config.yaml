@@ -1,0 +1,71 @@
+# GenAI Codebase Analyzer Configuration
+
+llm:
+  provider: openai
+  model: gpt-4
+  temperature: 0.7
+  max_tokens: 2000
+  
+analysis:
+  languages:
+    - c
+    - cpp
+    - java
+  
+  max_files: 1000
+  max_file_size: 1048576
+  
+  complexity:
+    high_threshold: 50
+    critical_threshold: 100
+  
+  maintainability:
+    low_threshold: 20
+    critical_threshold: 10
+
+defect_detection:
+  categories:
+    security: true
+    performance: true
+    maintainability: true
+    code_smells: true
+    anti_patterns: true
+  
+  min_severity: LOW
+  
+  security_patterns:
+    - sql_injection
+    - buffer_overflow
+    - hardcoded_credentials
+    - unsafe_deserialization
+
+visualization:
+  formats:
+    - mermaid
+    - graphviz
+    - json
+  
+  max_nodes: 100
+  layout: TB
+
+reporting:
+  formats:
+    - json
+    - html
+    - markdown
+  
+  sections:
+    summary: true
+    architecture: true
+    dependencies: true
+    defects: true
+    metrics: true
+    recommendations: true
+  
+  output_dir: outputs
+
+performance:
+  parallel: true
+  workers: 4
+  cache_enabled: true
+  cache_dir: .cache
